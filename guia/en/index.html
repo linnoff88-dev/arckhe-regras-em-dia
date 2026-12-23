@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="../../capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rules Up to Date — find outdated Claude instructions with /doctor prompt-audit</title>
 <meta name="description" content="Claude got an update. Your rules stayed the same. Use /doctor prompt-audit to find rules that conflict or are out of date. See how much performance improved across 4 versions.">
 <meta property="og:title" content="Claude changed. Your rules stayed the same.">
-<meta property="og:description" content="Use /doctor prompt-audit to see which rules need attention. You decide what to change. Free at inema.club.">
-<meta property="og:image" content="https://inematds.github.io/regras-em-dia/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/regras-em-dia/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/regras-em-dia/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/regras-em-dia/guia/es/">
+<meta property="og:description" content="Use /doctor prompt-audit to see which rules need attention. You decide what to change. Free at arckhe.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -18,18 +19,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -40,7 +41,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -54,7 +55,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -67,11 +68,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -240,7 +241,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -325,9 +326,7 @@
   <span class="marca">
     <a class="logo" href="#top">🧹 Rules Up to Date</a>
     <span class="sep" aria-hidden="true">|</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-regras-em-dia" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Sections"><a href="#jeitos">5 issues</a><a href="#importantes">Versions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
@@ -539,14 +538,14 @@
 <tr><td>Opus 5</td><td>Remove "always verify" and "call in more helpers".</td></tr>
 <tr><td>Opus 5.5</td><td>Retest the rules you wrote to rein in Opus 5. You may no longer need them.</td></tr>
 <tr><td>Opus 5.6</td><td>Remove rules that tell it to sacrifice grammar to keep the text short.</td></tr>
-<tr><td>Fable 5.2</td><td>Remove "answer without thinking". It rarely works. Review any precautions you've added over time. Fable 5.2 has its own kit, <a href="https://inematds.github.io/audite-seu-claude/guia/en/" target="_blank" rel="noopener">Audit Your Claude</a>.</td></tr>
+<tr><td>Fable 5.2</td><td>Remove "answer without thinking". It rarely works. Review any precautions you've added over time. Fable 5.2 has its own kit, <a href="https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/en/" target="_blank" rel="noopener">Audit Your Claude</a>.</td></tr>
 </table></div>
 <p class="mut" style="margin-top:16px">This advice comes from Anthropic’s guides for each version and the migration guide included with Claude Code. The links are in <a href="#prova">Measured</a>.</p>
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>2</span>I have two accounts, bots, and Codex. Where do I start?</h3>
 <figure class="q-img"><img alt="A board with different sets of keys around a single sheet of instructions" height="507" loading="lazy" src="../assets/q-chaves.jpg" width="760"/></figure>
-<p class="sub">At INEMA, we use <a href="https://inematds.github.io/enginebridge/guia/en/" target="_blank" rel="noopener">EngineBridge</a> to choose which AI and account handle each step. The same rule can have several readers. Here’s the order we recommend.</p>
+<p class="sub">At ARCKHÉ AI, we use <a href="https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/en/" target="_blank" rel="noopener">EngineBridge</a> to choose which AI and account handle each step. The same rule can have several readers. Here’s the order we recommend.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Steps to follow</h3>
@@ -645,13 +644,13 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Explain the audit report in plain language. Wait before making any changes. Make three lists: 1) errors in any version of Claude, including conflicting rules, paths and commands that do not exist, and a memory index longer than 200 lines; 2) text written for older versions, with the version each item was written for; 3) decisions only I can make. When two rules conflict, show me both passages side by side and ask which one to follow. Also tell me what the audit did not read. Then read the README for https://github.com/inematds/regras-em-dia and tell me if I need the map that shows who reads each file. I need it if I have more than one account, have bots that call Claude, or use Codex with the same rules. If I need it, download the kit into a separate folder and run the map. It only reads files. Get my approval for each change. Back up the files first, apply only the changes I approve, and show me the before and after. Ask me before removing any safety rule or confirmation prompt. The kit answers in Portuguese: translate its output into English for me.</pre>
+<pre id="pedidoTxt">Explain the audit report in plain language. Wait before making any changes. Make three lists: 1) errors in any version of Claude, including conflicting rules, paths and commands that do not exist, and a memory index longer than 200 lines; 2) text written for older versions, with the version each item was written for; 3) decisions only I can make. When two rules conflict, show me both passages side by side and ask which one to follow. Also tell me what the audit did not read. Then read the README for https://github.com/linnoff88-dev/arckhe-regras-em-dia and tell me if I need the map that shows who reads each file. I need it if I have more than one account, have bots that call Claude, or use Codex with the same rules. If I need it, download the kit into a separate folder and run the map. It only reads files. Get my approval for each change. Back up the files first, apply only the changes I approve, and show me the before and after. Ask me before removing any safety rule or confirmation prompt. The kit answers in Portuguese: translate its output into English for me.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
 <div class="bloco"><h3>Just want the audit?</h3><p class="mut">The command comes with Claude Code, so there’s nothing to download.</p></div>
-<div class="bloco"><h3>Where can I download the kit?</h3><p class="mut">The kit is a folder of files you can use without an installer. Get it at <a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">github.com/inematds/regras-em-dia</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/regras-em-dia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/regras-em-dia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Where can I download the kit?</h3><p class="mut">The kit is a folder of files you can use without an installer. Get it at <a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-regras-em-dia</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
@@ -675,7 +674,7 @@
 <div class="numero"><b>4 out of 4</b><span>deliberately added flaws in a test project were caught by the audit using Opus 5.6. It kept the good rule, left all files untouched, and asked the owner to choose between conflicting rules. We ran the audit once.</span></div>
 <div class="numero"><b>102</b><span>runs on December 22, 2026. We tested 4 versions of Opus and 5 flaws, with 3 rounds under each condition.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">We used 96 runs to measure time and text, and the other 6 to test the memory index. We ran a few rounds on small tasks designed to reveal the flaws, so treat these results as an example of what happened in this test. See the <a href="https://github.com/inematds/regras-em-dia/blob/main/bancada/RESULTADOS.md" target="_blank" rel="noopener">benchmark results</a> (in Portuguese) for the numbers by version. We found no published figures from Anthropic on the gains from this command.</p>
+<p class="sub" style="font-size:.93rem">We used 96 runs to measure time and text, and the other 6 to test the memory index. We ran a few rounds on small tasks designed to reveal the flaws, so treat these results as an example of what happened in this test. See the <a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia/blob/main/bancada/RESULTADOS.md" target="_blank" rel="noopener">benchmark results</a> (in Portuguese) for the numbers by version. We found no published figures from Anthropic on the gains from this command.</p>
 <p class="sub" style="font-size:.93rem">We reviewed these English-language Anthropic sources on December 22, 2026. <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude Code reads rules and memory</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Best practices</a> · Guides for <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5" target="_blank" rel="noopener">Opus 5</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5" target="_blank" rel="noopener">Opus 5.5</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6" target="_blank" rel="noopener">Opus 5.6</a>, and <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" target="_blank" rel="noopener">Fable 5.2</a>.</p>
 </div></section>
 
@@ -694,18 +693,18 @@
 
 <section class="fecho"><div class="wrap">
 <h2>Which rule did you write for Claude months ago and never read again?</h2>
-<p>The Rules Up to Date guide and kit are free online at inema.club.</p>
+<p>The Rules Up to Date guide and kit are free online at arckhe.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://github.com/inematds/regras-em-dia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">The kit on GitHub</a></p>
+<p class="tresv"><a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
 </main>
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Rules Up to Date · an INEMA kit</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">GitHub</a>
+    <span>Rules Up to Date · an ARCKHÉ AI kit</span>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-regras-em-dia" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-regras-em-dia" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>

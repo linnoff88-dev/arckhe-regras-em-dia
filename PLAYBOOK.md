@@ -37,7 +37,7 @@ Testado em Linux.
 
 ```bash
 mkdir -p ~/treino && cd ~/treino
-git clone https://github.com/inematds/regras-em-dia
+git clone https://github.com/linnoff88-dev/arckhe-regras-em-dia
 cp -r regras-em-dia/exemplos/loja loja
 cp -r loja loja-antes
 (cd regras-em-dia && python3 -m unittest discover -s tests)
@@ -93,7 +93,7 @@ Peça para remover a ordem de verificar, abra uma sessão nova, repita uma taref
 
 ### Passo 7: fazer no seu projeto · 🧠 você
 
-1. Rode o mapa com as suas pastas: `python3 ~/treino/regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude`.
+1. Rode o mapa com as suas pastas: `python3 ~/treino/arckhe-regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude`.
 2. Guarde uma cópia de `CLAUDE.md`, `AGENTS.md` e `.claude/`. Mudança em `~/.claude` vale para todos os seus projetos.
 3. Repita os passos 3 a 6.
 

@@ -1,6 +1,6 @@
 # 🧹 Rules Up to Date
 
-[![Rules Up to Date: find outdated instructions in Claude with /doctor prompt-audit](guia/assets/banner-en.jpg)](https://inematds.github.io/regras-em-dia/guia/en/)
+[![Rules Up to Date: find outdated instructions in Claude with /doctor prompt-audit](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,13 +10,13 @@ A free guide and kit for Claude Code users who have accumulated a lot of instruc
 
 ## 📖 User guide
 
-Full guide with an overview and step-by-step instructions at **https://inematds.github.io/regras-em-dia/guia/en/**
+Full guide with an overview and step-by-step instructions at **https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/en/**
 
 ## Three views
 
 | View | Where | What it’s for |
 |---|---|---|
-| **Roadmap (learning path)** | [the guide](https://inematds.github.io/regras-em-dia/guia/en/) | understand the audit, the gains, and the versions |
+| **Roadmap (learning path)** | [the guide](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/en/) | understand the audit, the gains, and the versions |
 | **Playbook** | [PLAYBOOK.md](PLAYBOOK.en.md) | go from the first report to corrected and tested rules |
 | **Kit** | this repository | the map (`mapa.py`), the test bench, and the example |
 
@@ -29,7 +29,7 @@ Explain the audit report to me in plain language. Leave the files untouched for 
 ```
 
 - **Just want the audit?** The command comes with Claude Code 2.1.283 or later, so you can run it without downloading the kit.
-- **Where can I download the kit?** Download the folder of files directly from **https://github.com/inematds/regras-em-dia**.
+- **Where can I download the kit?** Download the folder of files directly from **https://github.com/linnoff88-dev/arckhe-regras-em-dia**.
 
 ## What we measured (22/12/2026)
 
@@ -55,7 +55,7 @@ Who does each step? 🧠 Session (you and the AI) · ⚙️ Script · 🤖 `clau
 
 | # | Step | Command | Who |
 |---|---|---|---|
-| 1 | Download the kit | `git clone https://github.com/inematds/regras-em-dia` | 🧠 |
+| 1 | Download the kit | `git clone https://github.com/linnoff88-dev/arckhe-regras-em-dia` | 🧠 |
 | 2 | Map which tools read each file (from the directory where you downloaded the kit) | `python3 regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude` | ⚙️ |
 | 3 | Back up the rules | `mkdir -p ~/copia-das-regras && cp ~/meu-projeto/CLAUDE.md ~/copia-das-regras/` (and back up any other files you’ll change) | 🧠 |
 | 4 | Run the audit | `/doctor prompt-audit` in Claude Code, from inside the project | 🧠 |
@@ -93,7 +93,7 @@ The map runs in read-only mode. It skips settings, `.mcp.json`, `.env`, and cred
 - **Bots with a fixed model**. The map lists each model specified in a script. A rule tuned for the model in your current session may behave differently with those models.
 - **Codex** reads `AGENTS.md`. Claude Code uses it as a fallback when `CLAUDE.md` is missing (2.1.277 or later).
 - **Git history**. With Git 2.45 or later, the audit uses the history to identify the newest rule. On earlier versions, it asks you which rule should apply.
-- If you choose an engine and account for each step, you can use [EngineBridge](https://github.com/inematds/enginebridge).
+- If you choose an engine and account for each step, you can use [EngineBridge](https://github.com/linnoff88-dev/enginebridge).
 
 ### Files
 
@@ -117,12 +117,12 @@ The map runs in read-only mode. It skips settings, `.mcp.json`, `.env`, and cred
 | [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | the versions cited here |
 | Migration guide included with Claude Code (the `claude-api` skill) | what changes in Opus 4.8, 5.5, and Fable 5.2 |
 
-An independent INEMA project, unaffiliated with Anthropic.
+An independent ARCKHÉ AI project, unaffiliated with Anthropic.
 
 ## Related guides
 
-- [Audit Your Claude](https://inematds.github.io/audite-seu-claude/guia/) (automated scan for users moving to Fable 5.2) · [EngineBridge](https://inematds.github.io/enginebridge/guia/) (which engine and account run each step)
+- [Audit Your Claude](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/) (automated scan for users moving to Fable 5.2) · [EngineBridge](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/) (which engine and account run each step)
 
 ---
 
-Free to use directly online at [inema.club](https://inema.club). MIT License.
+Free to use directly online at [arckhe](https://arckhe). MIT License.

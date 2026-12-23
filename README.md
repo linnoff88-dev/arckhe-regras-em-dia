@@ -1,6 +1,6 @@
 # 🧹 Regras em Dia
 
-[![Regras em Dia: ache as instruções velhas do seu Claude com o /doctor prompt-audit](guia/assets/banner.jpg)](https://inematds.github.io/regras-em-dia/guia/)
+[![Regras em Dia: ache as instruções velhas do seu Claude com o /doctor prompt-audit](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,13 +10,13 @@ Um guia e um kit gratuitos para quem usa o Claude Code e já juntou muitas instr
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/regras-em-dia/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/**
 
 ## Três visões
 
 | Visão | Onde | Para quê |
 |---|---|---|
-| **Roadmap (trilha)** | [o guia](https://inematds.github.io/regras-em-dia/guia/) | entender a auditoria, o ganho e as versões |
+| **Roadmap (trilha)** | [o guia](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/) | entender a auditoria, o ganho e as versões |
 | **Playbook** | [PLAYBOOK.md](PLAYBOOK.md) | do primeiro relatório às regras corrigidas e testadas |
 | **Kit** | este repositório | o mapa (`mapa.py`), a bancada e o exemplo |
 
@@ -29,7 +29,7 @@ Me explique o relatório da auditoria em linguagem simples, sem mudar nada ainda
 ```
 
 - **Quer só a auditoria?** Não precisa baixar nada: o comando já vem no Claude Code 2.1.283 ou mais novo.
-- **Onde baixar o kit?** Não há instalador, é uma pasta de arquivos: **https://github.com/inematds/regras-em-dia**
+- **Onde baixar o kit?** Não há instalador, é uma pasta de arquivos: **https://github.com/linnoff88-dev/arckhe-regras-em-dia**
 
 ## O que medimos (22/12/2026)
 
@@ -55,7 +55,7 @@ Quem faz: 🧠 sessão (você, com a IA ao lado) · ⚙️ script · 🤖 `claud
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
-| 1 | Baixar o kit | `git clone https://github.com/inematds/regras-em-dia` | 🧠 |
+| 1 | Baixar o kit | `git clone https://github.com/linnoff88-dev/arckhe-regras-em-dia` | 🧠 |
 | 2 | Mapear quem lê cada arquivo (da pasta onde baixou) | `python3 regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude` | ⚙️ |
 | 3 | Guardar uma cópia das regras | `mkdir -p ~/copia-das-regras && cp ~/meu-projeto/CLAUDE.md ~/copia-das-regras/` (e o que mais for mudar) | 🧠 |
 | 4 | Auditar | `/doctor prompt-audit` no Claude Code, dentro do projeto | 🧠 |
@@ -91,7 +91,7 @@ Ele só lê. Não abre settings, `.mcp.json`, `.env` nem credencial, e não segu
 - **Robôs com modelo fixo:** o mapa lista cada modelo escrito em script. Regra ajustada para o modelo da sessão pode não servir para eles.
 - **Codex:** lê o `AGENTS.md`. O Claude Code só o usa no lugar do `CLAUDE.md` quando este não existe (2.1.277 ou mais novo).
 - **Histórico do git:** a auditoria usa o histórico para saber qual regra é a mais nova, mas só com git 2.45 ou superior. Abaixo disso, ela pergunta em vez de propor.
-- Quem escolhe motor e conta por etapa pode usar o [EngineBridge](https://github.com/inematds/enginebridge).
+- Quem escolhe motor e conta por etapa pode usar o [EngineBridge](https://github.com/linnoff88-dev/arckhe-enginebridge).
 
 ### Arquivos
 
@@ -115,12 +115,12 @@ Ele só lê. Não abre settings, `.mcp.json`, `.env` nem credencial, e não segu
 | [Changelog do Claude Code](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | as versões citadas aqui |
 | Guia de migração que vem no Claude Code (skill `claude-api`) | o que muda no Opus 4.8, 5.5 e Fable 5.2 |
 
-Projeto do INEMA, sem vínculo com a Anthropic.
+Projeto do ARCKHÉ AI, sem vínculo com a Anthropic.
 
 ## Guias relacionados
 
-- [Audite seu Claude](https://inematds.github.io/audite-seu-claude/guia/) (varredura por programa, para quem vai para o Fable 5.2) · [EngineBridge](https://inematds.github.io/enginebridge/guia/) (qual motor e qual conta fazem cada etapa)
+- [Audite seu Claude](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/) (varredura por programa, para quem vai para o Fable 5.2) · [EngineBridge](https://linnoff88-dev.github.io/arckhe-regras-em-dia/guia/) (qual motor e qual conta fazem cada etapa)
 
 ---
 
-Grátis no [inema.club](https://inema.club), direto na internet. Licença MIT.
+Grátis no [arckhe](https://github.com/linnoff88-dev/arckhe-regras-em-dia), direto na internet. Licença MIT.

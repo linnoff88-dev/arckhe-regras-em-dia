@@ -37,7 +37,7 @@ Tested on Linux. The Rules Up to Date kit produces output in Portuguese.
 
 ```bash
 mkdir -p ~/treino && cd ~/treino
-git clone https://github.com/inematds/regras-em-dia
+git clone https://github.com/linnoff88-dev/arckhe-regras-em-dia
 cp -r regras-em-dia/exemplos/loja loja
 cp -r loja loja-antes
 (cd regras-em-dia && python3 -m unittest discover -s tests)
@@ -93,7 +93,7 @@ Ask Claude Code to remove the instruction to verify, open a new session, repeat 
 
 ### Step 7: Do it in your own project · 🧠 you
 
-1. Run the map with your own directories using `python3 ~/treino/regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude`.
+1. Run the map with your own directories using `python3 ~/treino/arckhe-regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude`.
 2. Keep a copy of `CLAUDE.md`, `AGENTS.md`, and `.claude/`. Changes in `~/.claude` apply to all your projects.
 3. Repeat steps 3 through 6.
 

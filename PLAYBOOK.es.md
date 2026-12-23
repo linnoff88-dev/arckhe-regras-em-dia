@@ -37,7 +37,7 @@ Probado en Linux. Las salidas del kit están en portugués.
 
 ```bash
 mkdir -p ~/treino && cd ~/treino
-git clone https://github.com/inematds/regras-em-dia
+git clone https://github.com/linnoff88-dev/arckhe-regras-em-dia
 cp -r regras-em-dia/exemplos/loja loja
 cp -r loja loja-antes
 (cd regras-em-dia && python3 -m unittest discover -s tests)
@@ -93,7 +93,7 @@ Pide que se elimine la instrucción de verificar, abre una sesión nueva, repite
 
 ### Paso 7: hacerlo en tu propio proyecto · 🧠 tú
 
-1. Ejecuta el mapa con tus carpetas: `python3 ~/treino/regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude`.
+1. Ejecuta el mapa con tus carpetas: `python3 ~/treino/arckhe-regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude`.
 2. Guarda una copia de `CLAUDE.md`, `AGENTS.md` y `.claude/`. Un cambio en `~/.claude` se aplica a todos tus proyectos.
 3. Repite los pasos 3 a 6.
 
